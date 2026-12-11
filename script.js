@@ -121,6 +121,36 @@ function getSmartResponse(input) {
     // 2. Fallback for unknown queries
     return "I'm not sure about that yet. Try asking about <b>'Projects'</b>, <b>'Skills'</b>, or <b>'Research'</b>.";
 }
+/* --- MOBILE NAVIGATION --- */
+const navToggle = document.querySelector('.nav-toggle');
+const primaryNav = document.getElementById('primary-nav');
+
+function setNavOpen(open) {
+    primaryNav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
+navToggle.addEventListener('click', () => {
+    setNavOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+});
+
+// Close the menu after picking a link, on Escape, or when widening past the phone breakpoint
+primaryNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setNavOpen(false));
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && primaryNav.classList.contains('open')) {
+        setNavOpen(false);
+        navToggle.focus();
+    }
+});
+
+window.matchMedia('(min-width: 769px)').addEventListener('change', (event) => {
+    if (event.matches) setNavOpen(false);
+});
+
 // Active Link Highlight
 const sections = document.querySelectorAll('section');
 const navLi = document.querySelectorAll('nav ul li a');
