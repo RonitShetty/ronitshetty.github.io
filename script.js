@@ -1,6 +1,13 @@
+// Respect the visitor's OS-level "reduce motion" setting
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Remove Preloader
 window.addEventListener('load', () => {
     const preloader = document.getElementById('preloader');
+    if (prefersReducedMotion) {
+        preloader.style.display = 'none';
+        return;
+    }
     setTimeout(() => {
         preloader.style.opacity = '0';
         setTimeout(() => {
@@ -36,7 +43,7 @@ function sendMessage() {
     const text = userInput.value.trim();
     if (text === "") return;
 
-    // Add User Message
+    // Add User Message (plain text only: visitor input is never parsed as HTML)
     addMessage(text, 'user-msg');
     userInput.value = '';
 
@@ -46,17 +53,23 @@ function sendMessage() {
     setTimeout(() => {
         removeTypingIndicator();
         const response = getSmartResponse(text.toLowerCase());
-        addMessage(response, 'bot-msg');
+        addMessage(response, 'bot-msg', true);
         // Auto scroll to bottom
         chatBody.scrollTop = chatBody.scrollHeight;
     }, 800);
 }
 
 // Add Message to UI
-function addMessage(text, className) {
+// Only the bot's own hard-coded replies (knowledgeBase below) may contain HTML.
+// Anything a visitor types is inserted as text so it can never inject markup or script.
+function addMessage(content, className, isTrustedHtml = false) {
     const div = document.createElement('div');
     div.className = className;
-    div.innerHTML = text; // innerHTML allows links if needed
+    if (isTrustedHtml) {
+        div.innerHTML = content;
+    } else {
+        div.textContent = content;
+    }
     chatBody.appendChild(div);
 }
 
@@ -83,7 +96,7 @@ const knowledgeBase = [
     },
     {
         keywords: ["citizensafe", "crime", "capstone", "police", "safety"],
-        response: "<b>CitizenSafe</b> is Ronit's flagship Capstone project. It uses Multimodal AI (BERT + LSTM) to analyze crime reports and audio distress signals for proactive policing. <a href='https://github.com/RonitShetty' target='_blank' style='color:#64ffda'>Check the repo here.</a>"
+        response: "<b>CitizenSafe</b> is Ronit's flagship Capstone project. It uses Multimodal AI (BERT + LSTM) to analyze crime reports and audio distress signals for proactive policing. <a href='https://github.com/RonitShetty/citizensafe-app' target='_blank' rel='noopener noreferrer' style='color:#64ffda'>Check the repo here.</a>"
     },
     {
         keywords: ["promptfence", "security", "llm", "injection", "hack", "cyber"],
@@ -95,7 +108,7 @@ const knowledgeBase = [
     },
     {
         keywords: ["contact", "email", "hire", "resume", "reach"],
-        response: "You can reach Ronit via email at <a href='mailto:ronitshetty128@nmims.in' style='color:#64ffda'>ronitshetty128@nmims.in</a> or connect on <a href='https://linkedin.com/in/ronit-shetty' target='_blank' style='color:#64ffda'>LinkedIn</a>."
+        response: "You can reach Ronit via email at <a href='mailto:ronitshetty128@nmims.in' style='color:#64ffda'>ronitshetty128@nmims.in</a> or connect on <a href='https://linkedin.com/in/ronit-shetty' target='_blank' rel='noopener noreferrer' style='color:#64ffda'>LinkedIn</a>."
     },
     {
         keywords: ["experience", "work", "job", "internship", "company"],
@@ -223,6 +236,10 @@ function init() {
     const txtElement = document.querySelector('.txt-type');
     const words = JSON.parse(txtElement.getAttribute('data-words'));
     const wait = txtElement.getAttribute('data-wait');
+    if (prefersReducedMotion) {
+        txtElement.textContent = words[0];
+        return;
+    }
     new TypeWriter(txtElement, words, wait);
 }
 
@@ -371,8 +388,12 @@ window.addEventListener('resize',
     function() {
         canvas.width = innerWidth;
         canvas.height = innerHeight;
-        mouse.radius = ((canvas.height / 80) * (canvas.height / 80));
+        mouse.radius = (canvas.height / 80) * (canvas.width / 80);
         initParticles();
+        if (prefersReducedMotion) {
+            particlesArray.forEach(p => p.draw());
+            connect();
+        }
     }
 );
 
@@ -384,7 +405,13 @@ window.addEventListener('mouseout',
 )
 
 initParticles();
-animate();
+if (prefersReducedMotion) {
+    // Draw the network once as a still background instead of animating it
+    particlesArray.forEach(p => p.draw());
+    connect();
+} else {
+    animate();
+}
 
 
 /* --- NEURAL SNAKE GAME LOGIC --- */

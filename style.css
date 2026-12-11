@@ -979,3 +979,15 @@ footer {
     .timeline-item::after { left: 22px; }
     .right { left: 0%; }
 }
+
+/* Respect the visitor's OS-level "reduce motion" setting */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .tech-track { animation: none; }
+    .hidden { opacity: 1; transform: none; }
+}
