@@ -104,13 +104,37 @@
 
                 <div class="timeline-item right">
                     <div class="timeline-content">
+                        <span class="timeline-date">2026</span>
+                        <h3>Data Engineering & Analytics</h3>
+                        <p>Built Lakehouse pipelines on <strong>Databricks</strong> (Medallion architecture, Unity Catalog, PySpark) and a <strong>Snowflake</strong> data warehouse for smart-city transport, both feeding BI dashboards.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2026</span>
+                        <h3>Published at IEEE AIEI 2026</h3>
+                        <p>Co-authored <strong>PromptFence</strong>, a semantic guardrail that defends healthcare LLMs against prompt injection, published in the proceedings of the IEEE International Conference on AI Engineering and Innovations.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2025</span>
+                        <h3>Full Stack Architecture</h3>
+                        <p>Built a <strong>Trip Planner</strong> on Spring Boot microservices with Spring Cloud Gateway, Eureka, JWT role-based access, and Docker/Kubernetes deployment.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content">
                         <span class="timeline-date">2024 - 2025</span>
                         <h3>Machine Learning Research</h3>
                         <p>Developed "PromptFence" (LLM Security) and "CitizenSafe" (Smart Policing) focusing on multimodal AI and safety guardrails.</p>
                     </div>
                 </div>
 
-                <div class="timeline-item left">
+                <div class="timeline-item right">
                     <div class="timeline-content">
                         <span class="timeline-date">2024</span>
                         <h3>Big Data Analytics</h3>
@@ -118,19 +142,11 @@
                     </div>
                 </div>
 
-                <div class="timeline-item right">
-                    <div class="timeline-content">
-                        <span class="timeline-date">2023</span>
-                        <h3>Mobile App & AI Development</h3>
-                        <p>Built <strong>NutriTrack</strong>, a diet recommendation mobile app. Personalizes meal plans based on user health metrics, AI scanner to determine nutritional value.</p>
-                    </div>
-                </div>
-
                 <div class="timeline-item left">
                     <div class="timeline-content">
-                        <span class="timeline-date">2023</span>
-                        <h3>Full Stack Architecture</h3>
-                        <p>Designed a Travel Itinerary Generator using <strong>Spring Boot Microservices</strong>. Handled complex role-based auth and booking transactions.</p>
+                        <span class="timeline-date">2024</span>
+                        <h3>Mobile App Development</h3>
+                        <p>Built <strong>NutriTrack</strong>, an Android fitness app (Java, Firebase) with BMI tracking, food logging, step counting and AI-powered food scanning for nutritional analysis.</p>
                     </div>
                 </div>
 
@@ -169,6 +185,8 @@
                 <ul>
                     <li>Spring Boot (Microservices)</li>
                     <li>Big Data (Hadoop, Hive)</li>
+                    <li>Databricks & Snowflake</li>
+                    <li>FastAPI</li>
                     <li>AWS & Google Cloud</li>
                     <li>RESTful APIs</li>
                     <li>Docker & Kubernetes</li>
@@ -254,7 +272,77 @@
 
         <h4 class="center-header hidden">Other Noteworthy Projects</h4>
         <div class="other-projects-grid">
-            
+
+            <div class="small-card hidden">
+                <div class="card-header">
+                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <a href="https://github.com/RonitShetty/Instacart-Databricks-Analytics" target="_blank" rel="noopener noreferrer" aria-label="Instacart Lakehouse on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+                <h3>Instacart Lakehouse</h3>
+                <p>Medallion pipeline over 3M+ Instacart orders on Databricks, ending in K-Means customer segments and a Power BI dashboard.</p>
+                <ul class="card-tech">
+                    <li>Databricks</li>
+                    <li>PySpark</li>
+                    <li>Power BI</li>
+                </ul>
+            </div>
+
+            <div class="small-card hidden">
+                <div class="card-header">
+                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <a href="https://github.com/RonitShetty/gemini-data-analyst" target="_blank" rel="noopener noreferrer" aria-label="Gemini Data Analyst on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+                <h3>Gemini Data Analyst</h3>
+                <p>Upload a CSV or Excel file and ask questions in plain English. A LangChain agent on Gemini answers and draws Plotly charts.</p>
+                <ul class="card-tech">
+                    <li>LangChain</li>
+                    <li>Gemini</li>
+                    <li>Streamlit</li>
+                </ul>
+            </div>
+
+            <div class="small-card hidden">
+                <div class="card-header">
+                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <a href="https://github.com/RonitShetty/SmartTransport" target="_blank" rel="noopener noreferrer" aria-label="SmartCity Transport Warehouse on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+                <h3>SmartCity Transport Warehouse</h3>
+                <p>Snowflake data warehouse for city buses, with stored procedures, role-based access, audit logging and a Streamlit dashboard.</p>
+                <ul class="card-tech">
+                    <li>Snowflake</li>
+                    <li>SQL</li>
+                    <li>Streamlit</li>
+                </ul>
+            </div>
+
+            <div class="small-card hidden">
+                <div class="card-header">
+                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <a href="https://github.com/RonitShetty/envirotech-sensor-api" target="_blank" rel="noopener noreferrer" aria-label="EnviroTech Sensor API on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+                <h3>EnviroTech Sensor API</h3>
+                <p>REST API for factory sensor data with Pydantic validation, CRUD endpoints, status filters and factory health analytics.</p>
+                <ul class="card-tech">
+                    <li>FastAPI</li>
+                    <li>Pydantic</li>
+                    <li>Python</li>
+                </ul>
+            </div>
+
+            <div class="small-card hidden">
+                <div class="card-header">
+                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <a href="https://github.com/RonitShetty/Databricks-Spark-Automobile" target="_blank" rel="noopener noreferrer" aria-label="Automobile Data Pipeline on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+                <h3>Automobile Data Pipeline</h3>
+                <p>SQL-only Medallion pipeline on Databricks with Unity Catalog governance, serving a Gold layer straight to Power BI.</p>
+                <ul class="card-tech">
+                    <li>Databricks</li>
+                    <li>Unity Catalog</li>
+                    <li>SQL</li>
+                </ul>
+            </div>
+
             <div class="small-card hidden">
                 <div class="card-header">
                     <i class="far fa-folder"></i>
@@ -291,9 +379,9 @@
                 <h3>Travel Microservices</h3>
                 <p>A distributed backend for travel planning. Handles User Auth, Itineraries, and Bookings via REST APIs.</p>
                 <ul class="card-tech">
-                    <li>Java</li>
                     <li>Spring Boot</li>
-                    <li>Microservices</li>
+                    <li>Docker</li>
+                    <li>Kubernetes</li>
                 </ul>
             </div>
 
@@ -313,15 +401,14 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder"></i>
-                    <a href="https://github.com/RonitShetty/NutriTrack/blob/main/README.md" target="_blank"><i class="fab fa-github"></i></a>
+                    <i class="far fa-folder" aria-hidden="true"></i>
                 </div>
                 <h3>NutriTrack</h3>
-                <p>A diet recommendation mobile app. Personalizes meal plans based on user health metrics, AI scanner to determine nutritional value.</p>
+                <p>Android fitness app with Firebase sign-in, BMI tracking, food logging, step counting and AI-powered food scanning for nutritional analysis.</p>
                 <ul class="card-tech">
-                    <li>Python</li>
-                    <li>Scikit-Learn</li>
-                    <li>Streamlit</li>
+                    <li>Android</li>
+                    <li>Java</li>
+                    <li>Firebase</li>
                 </ul>
             </div>
 
