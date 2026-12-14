@@ -108,7 +108,7 @@ const knowledgeBase = [
     },
     {
         keywords: ["contact", "email", "hire", "resume", "reach"],
-        response: "You can reach Ronit via email at <a href='mailto:ronit.shetty123456789@gmail.com' class='chat-link'>ronit.shetty123456789@gmail.com</a> or connect on <a href='https://linkedin.com/in/ronit-shetty' target='_blank' rel='noopener noreferrer' class='chat-link'>LinkedIn</a>."
+        response: "You can reach Ronit via email at <a href='mailto:ronit.shetty123456789@gmail.com' class='chat-link'>ronit.shetty123456789@gmail.com</a> or connect on <a href='https://www.linkedin.com/in/ronit-shetty-343143264' target='_blank' rel='noopener noreferrer' class='chat-link'>LinkedIn</a>."
     },
     {
         keywords: ["experience", "work", "job", "internship", "company"],
