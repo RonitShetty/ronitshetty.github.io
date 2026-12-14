@@ -1,6 +1,13 @@
+// Respect the visitor's OS-level "reduce motion" setting
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Remove Preloader
 window.addEventListener('load', () => {
     const preloader = document.getElementById('preloader');
+    if (prefersReducedMotion) {
+        preloader.style.display = 'none';
+        return;
+    }
     setTimeout(() => {
         preloader.style.opacity = '0';
         setTimeout(() => {
@@ -36,7 +43,7 @@ function sendMessage() {
     const text = userInput.value.trim();
     if (text === "") return;
 
-    // Add User Message
+    // Add User Message (plain text only: visitor input is never parsed as HTML)
     addMessage(text, 'user-msg');
     userInput.value = '';
 
@@ -46,17 +53,23 @@ function sendMessage() {
     setTimeout(() => {
         removeTypingIndicator();
         const response = getSmartResponse(text.toLowerCase());
-        addMessage(response, 'bot-msg');
+        addMessage(response, 'bot-msg', true);
         // Auto scroll to bottom
         chatBody.scrollTop = chatBody.scrollHeight;
     }, 800);
 }
 
 // Add Message to UI
-function addMessage(text, className) {
+// Only the bot's own hard-coded replies (knowledgeBase below) may contain HTML.
+// Anything a visitor types is inserted as text so it can never inject markup or script.
+function addMessage(content, className, isTrustedHtml = false) {
     const div = document.createElement('div');
     div.className = className;
-    div.innerHTML = text; // innerHTML allows links if needed
+    if (isTrustedHtml) {
+        div.innerHTML = content;
+    } else {
+        div.textContent = content;
+    }
     chatBody.appendChild(div);
 }
 
@@ -83,7 +96,7 @@ const knowledgeBase = [
     },
     {
         keywords: ["citizensafe", "crime", "capstone", "police", "safety"],
-        response: "<b>CitizenSafe</b> is Ronit's flagship Capstone project. It uses Multimodal AI (BERT + LSTM) to analyze crime reports and audio distress signals for proactive policing. <a href='https://github.com/RonitShetty' target='_blank' style='color:#64ffda'>Check the repo here.</a>"
+        response: "<b>CitizenSafe</b> is Ronit's flagship Capstone project. It uses Multimodal AI (BERT + LSTM) to analyze crime reports and audio distress signals for proactive policing. <a href='https://github.com/RonitShetty/citizensafe-app' target='_blank' rel='noopener noreferrer' class='chat-link'>Check the repo here.</a>"
     },
     {
         keywords: ["promptfence", "security", "llm", "injection", "hack", "cyber"],
@@ -95,7 +108,7 @@ const knowledgeBase = [
     },
     {
         keywords: ["contact", "email", "hire", "resume", "reach"],
-        response: "You can reach Ronit via email at <a href='mailto:ronitshetty128@nmims.in' style='color:#64ffda'>ronitshetty128@nmims.in</a> or connect on <a href='https://linkedin.com/in/ronit-shetty' target='_blank' style='color:#64ffda'>LinkedIn</a>."
+        response: "You can reach Ronit via email at <a href='mailto:ronit.shetty123456789@gmail.com' class='chat-link'>ronit.shetty123456789@gmail.com</a> or connect on <a href='https://linkedin.com/in/ronit-shetty' target='_blank' rel='noopener noreferrer' class='chat-link'>LinkedIn</a>."
     },
     {
         keywords: ["experience", "work", "job", "internship", "company"],
@@ -121,6 +134,36 @@ function getSmartResponse(input) {
     // 2. Fallback for unknown queries
     return "I'm not sure about that yet. Try asking about <b>'Projects'</b>, <b>'Skills'</b>, or <b>'Research'</b>.";
 }
+/* --- MOBILE NAVIGATION --- */
+const navToggle = document.querySelector('.nav-toggle');
+const primaryNav = document.getElementById('primary-nav');
+
+function setNavOpen(open) {
+    primaryNav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+
+navToggle.addEventListener('click', () => {
+    setNavOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+});
+
+// Close the menu after picking a link, on Escape, or when widening past the phone breakpoint
+primaryNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => setNavOpen(false));
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && primaryNav.classList.contains('open')) {
+        setNavOpen(false);
+        navToggle.focus();
+    }
+});
+
+window.matchMedia('(min-width: 769px)').addEventListener('change', (event) => {
+    if (event.matches) setNavOpen(false);
+});
+
 // Active Link Highlight
 const sections = document.querySelectorAll('section');
 const navLi = document.querySelectorAll('nav ul li a');
@@ -193,6 +236,10 @@ function init() {
     const txtElement = document.querySelector('.txt-type');
     const words = JSON.parse(txtElement.getAttribute('data-words'));
     const wait = txtElement.getAttribute('data-wait');
+    if (prefersReducedMotion) {
+        txtElement.textContent = words[0];
+        return;
+    }
     new TypeWriter(txtElement, words, wait);
 }
 
@@ -295,7 +342,7 @@ class Particle {
 
 function initParticles() {
     particlesArray = [];
-    let numberOfParticles = (canvas.height * canvas.width) / 9000;
+    let numberOfParticles = Math.min((canvas.height * canvas.width) / 9000, 140);
     for (let i = 0; i < numberOfParticles; i++) {
         let size = (Math.random() * 2) + 1;
         let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
@@ -326,7 +373,7 @@ function connect() {
                 + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
             if (distance < (canvas.width/7) * (canvas.height/7)) {
                 opacityValue = 1 - (distance / 20000);
-                ctx.strokeStyle = 'rgba(212, 175, 55,' + opacityValue + ')'; // Gold connecting lines
+                ctx.strokeStyle = 'rgba(212, 175, 55,' + (opacityValue * 0.35) + ')'; // Softer gold connecting lines
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
@@ -341,8 +388,12 @@ window.addEventListener('resize',
     function() {
         canvas.width = innerWidth;
         canvas.height = innerHeight;
-        mouse.radius = ((canvas.height / 80) * (canvas.height / 80));
+        mouse.radius = (canvas.height / 80) * (canvas.width / 80);
         initParticles();
+        if (prefersReducedMotion) {
+            particlesArray.forEach(p => p.draw());
+            connect();
+        }
     }
 );
 
@@ -354,7 +405,13 @@ window.addEventListener('mouseout',
 )
 
 initParticles();
-animate();
+if (prefersReducedMotion) {
+    // Draw the network once as a still background instead of animating it
+    particlesArray.forEach(p => p.draw());
+    connect();
+} else {
+    animate();
+}
 
 
 /* --- NEURAL SNAKE GAME LOGIC --- */
@@ -362,6 +419,7 @@ const modal = document.getElementById("gameModal");
 const gameCanvas = document.getElementById("gameCanvas");
 const gameCtx = gameCanvas.getContext("2d");
 const scoreElement = document.getElementById("score");
+const gameMsg = document.getElementById("game-msg");
 
 let snake = [{x: 150, y: 150}];
 let food = {x: 0, y: 0};
@@ -385,6 +443,7 @@ function closeGame() {
 function startGame() {
     if(isGameRunning) return;
     isGameRunning = true;
+    gameMsg.textContent = "Use the arrow keys to collect data.";
     score = 0;
     scoreElement.innerText = score;
     snake = [{x: 150, y: 150}];
@@ -403,7 +462,7 @@ function stopGame() {
 
 function mainGameLoop() {
     if (didGameEnd()) {
-        alert("System Failure! Data Collection Halted. Score: " + score);
+        gameMsg.textContent = "System failure. Data collection halted at " + score + " points. Press Start to retry.";
         stopGame();
         return;
     }
@@ -425,18 +484,18 @@ function mainGameLoop() {
 
 function drawGame() {
     // Clear canvas
-    gameCtx.fillStyle = "#0a192f";
+    gameCtx.fillStyle = "#0b0c0e";
     gameCtx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
     
     // Draw Food
-    gameCtx.fillStyle = "#64ffda"; // Green food
+    gameCtx.fillStyle = "#f4f1ea"; // Data packet
     gameCtx.fillRect(food.x, food.y, 10, 10);
     
     // Draw Snake
     snake.forEach(part => {
         gameCtx.fillStyle = "#D4AF37"; // Gold snake
         gameCtx.fillRect(part.x, part.y, 10, 10);
-        gameCtx.strokeStyle = "#112240";
+        gameCtx.strokeStyle = "#0b0c0e";
         gameCtx.strokeRect(part.x, part.y, 10, 10);
     });
 }
@@ -467,6 +526,7 @@ function changeDirection(event) {
     const DOWN_KEY = 40;
     
     const keyPressed = event.keyCode;
+    if (isGameRunning && keyPressed >= 37 && keyPressed <= 40) event.preventDefault();
     const goingUp = dy === -10;
     const goingDown = dy === 10;
     const goingRight = dx === 10;
@@ -477,3 +537,17 @@ function changeDirection(event) {
     if (keyPressed === RIGHT_KEY && !goingLeft) { dx = 10; dy = 0; }
     if (keyPressed === DOWN_KEY && !goingUp) { dx = 0; dy = 10; }
 }
+
+
+/* --- COPY EMAIL --- */
+const copyBtn = document.getElementById('copy-email');
+const copyStatus = document.getElementById('copy-status');
+copyBtn.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email;
+    try {
+        await navigator.clipboard.writeText(email);
+        copyStatus.textContent = 'Email copied.';
+    } catch (err) {
+        copyStatus.textContent = 'Copy is blocked here. The address is ' + email + '.';
+    }
+});

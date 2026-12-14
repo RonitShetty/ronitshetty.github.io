@@ -4,14 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ronit Shetty | AI Engineer</title>
+    <meta name="description" content="Ronit Shetty, AI engineer building secure LLM systems, data pipelines and full-stack apps.">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="preloader">
     <div class="loader-content">
-        <div class="loader-text">INITIALIZING SYSTEM...</div>
+        <div class="boot-log" aria-hidden="true">
+            <p><span class="ok">[ ok ]</span> loading models</p>
+            <p><span class="ok">[ ok ]</span> mounting guardrails</p>
+            <p><span class="ok">[ ok ]</span> starting ronit.shetty</p>
+        </div>
         <div class="loader-bar"><div class="bar-fill"></div></div>
     </div>
 </div>
@@ -19,34 +24,41 @@
     <canvas id="canvas1"></canvas>
 
     <nav>
-        <div class="logo">R<span class="accent">S</span></div>
-        <ul class="nav-links">
+        <a href="#top" class="logo" aria-label="Ronit Shetty, back to top">ronit<span class="accent">.</span>shetty<span class="cursor" aria-hidden="true">_</span></a>
+        <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+            <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-links" id="primary-nav">
             <li><a href="#about">About</a></li>
             <li><a href="#skills">Skills</a></li>
             <li><a href="#projects">Work</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#contact">Contact</a></li>
-            <li><a href="resume.pdf" target="_blank" class="resume-btn">Resume</a></li>
+            <li><a href="resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-btn">Resume</a></li>
         </ul>
     </nav>
 
-    <header class="hero">
+    <header class="hero" id="top">
         <div class="hero-container">
             <div class="hero-text hidden">
-                <h4 class="mono-text">Hello, I am</h4>
+                <p class="status-chip"><span class="pulse" aria-hidden="true"></span>Open to AI engineering roles</p>
                 <h1 class="glitch-effect">Ronit Shetty.</h1>
                 <h2 class="typewriter">Engineering <span class="txt-type" data-wait="2500" data-words='["Intelligence.", "Secure AI.", "Big Data Systems.", "Future Tech."]'></span></h2>
                 <p>I am an AI Engineer and Full-Stack Developer bridging the gap between complex data and actionable intelligence. I specialize in building secure LLMs, reinforcement learning models, and scalable microservices.</p>
                 <div class="hero-btns">
                     <a href="#projects" class="btn">View My Work</a>
-                    <a href="https://www.linkedin.com/in/ronit-shetty" target="_blank" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/RonitShetty" target="_blank" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/ronit-shetty" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://github.com/RonitShetty" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="hero-img hidden">
                 <div class="img-wrapper">
                     <img src="profile.jpg" alt="Ronit Shetty">
-                    <div class="img-border"></div>
+                    <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+                    <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+                    <span class="scanline" aria-hidden="true"></span>
                 </div>
             </div>
         </div>
@@ -77,9 +89,9 @@
     </div>
     <br><br>
     <section id="about" class="container hidden">
-        <div class="section-header">
-            <h3 class="section-title"><span>01.</span> About & Timeline</h3>
-            <div class="line"></div>
+        <div class="section-header hidden">
+            <h2 class="section-title">About</h2>
+            <p class="section-sub">From simple scripts to secure AI systems.</p>
         </div>
         <div class="about-content">
             <div class="about-text">
@@ -99,13 +111,37 @@
 
                 <div class="timeline-item right">
                     <div class="timeline-content">
+                        <span class="timeline-date">2026</span>
+                        <h3>Data Engineering & Analytics</h3>
+                        <p>Built Lakehouse pipelines on <strong>Databricks</strong> (Medallion architecture, Unity Catalog, PySpark) and a <strong>Snowflake</strong> data warehouse for smart-city transport, both feeding BI dashboards.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2026</span>
+                        <h3>Published at IEEE AIEI 2026</h3>
+                        <p>Co-authored <strong>PromptFence</strong>, a semantic guardrail that defends healthcare LLMs against prompt injection, published in the proceedings of the IEEE International Conference on AI Engineering and Innovations.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2025</span>
+                        <h3>Full Stack Architecture</h3>
+                        <p>Built a <strong>Trip Planner</strong> on Spring Boot microservices with Spring Cloud Gateway, Eureka, JWT role-based access, and Docker/Kubernetes deployment.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item left">
+                    <div class="timeline-content">
                         <span class="timeline-date">2024 - 2025</span>
                         <h3>Machine Learning Research</h3>
                         <p>Developed "PromptFence" (LLM Security) and "CitizenSafe" (Smart Policing) focusing on multimodal AI and safety guardrails.</p>
                     </div>
                 </div>
 
-                <div class="timeline-item left">
+                <div class="timeline-item right">
                     <div class="timeline-content">
                         <span class="timeline-date">2024</span>
                         <h3>Big Data Analytics</h3>
@@ -113,19 +149,11 @@
                     </div>
                 </div>
 
-                <div class="timeline-item right">
-                    <div class="timeline-content">
-                        <span class="timeline-date">2023</span>
-                        <h3>Mobile App & AI Development</h3>
-                        <p>Built <strong>NutriTrack</strong>, a diet recommendation mobile app. Personalizes meal plans based on user health metrics, AI scanner to determine nutritional value.</p>
-                    </div>
-                </div>
-
                 <div class="timeline-item left">
                     <div class="timeline-content">
-                        <span class="timeline-date">2023</span>
-                        <h3>Full Stack Architecture</h3>
-                        <p>Designed a Travel Itinerary Generator using <strong>Spring Boot Microservices</strong>. Handled complex role-based auth and booking transactions.</p>
+                        <span class="timeline-date">2024</span>
+                        <h3>Mobile App Development</h3>
+                        <p>Built <strong>NutriTrack</strong>, an Android fitness app (Java, Firebase) with BMI tracking, food logging, step counting and AI-powered food scanning for nutritional analysis.</p>
                     </div>
                 </div>
 
@@ -134,9 +162,9 @@
     </section>
 
     <section id="skills" class="container hidden">
-        <div class="section-header">
-            <h3 class="section-title"><span>02.</span> Technical Arsenal</h3>
-            <div class="line"></div>
+        <div class="section-header hidden">
+            <h2 class="section-title">Skills</h2>
+            <p class="section-sub">The stack I build and ship with.</p>
         </div>
         <div class="skills-grid">
             <div class="skill-category">
@@ -164,6 +192,8 @@
                 <ul>
                     <li>Spring Boot (Microservices)</li>
                     <li>Big Data (Hadoop, Hive)</li>
+                    <li>Databricks & Snowflake</li>
+                    <li>FastAPI</li>
                     <li>AWS & Google Cloud</li>
                     <li>RESTful APIs</li>
                     <li>Docker & Kubernetes</li>
@@ -183,9 +213,9 @@
     </section>
 
     <section id="projects" class="container">
-        <div class="section-header">
-            <h3 class="section-title hidden"><span>03.</span>Showcased Projects</h3>
-            <div class="line"></div>
+        <div class="section-header hidden">
+            <h2 class="section-title">Work</h2>
+            <p class="section-sub">Research, platforms and pipelines.</p>
         </div>
 
         <div class="project-card featured hidden">
@@ -203,7 +233,7 @@
                     <li>React Native</li>
                 </ul>
                 <div class="project-links">
-                    <a href="https://github.com/RonitShetty/citizensafe-app/blob/main/README.md" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://github.com/RonitShetty/citizensafe-app/blob/main/README.md" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
                 </div>
             </div>
         </div>
@@ -222,7 +252,8 @@
                     <li>Python</li>
                 </ul>
                 <div class="project-links">
-                    <a href="https://github.com/RonitShetty/PromptFence/blob/main/README.md" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://github.com/RonitShetty/PromptFence/blob/main/README.md" target="_blank" rel="noopener noreferrer" aria-label="PromptFence on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                    <a href="https://doi.org/10.1109/AIEI69164.2026.11497133" target="_blank" rel="noopener noreferrer" aria-label="PromptFence paper on IEEE Xplore"><i class="fas fa-scroll" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div>
@@ -241,18 +272,88 @@
                     <li>Scikit-Learn</li>
                 </ul>
                 <div class="project-links">
-                    <a href="https://github.com/RonitShetty/ml-rl-dynamic-pricing/blob/main/README.md" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://github.com/RonitShetty/ml-rl-dynamic-pricing/blob/main/README.md" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
                 </div>
             </div>
         </div>
 
-        <h4 class="center-header hidden">Other Noteworthy Projects</h4>
+        <h3 class="center-header hidden">More builds</h3>
         <div class="other-projects-grid">
-            
+
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder"></i>
-                    <a href="https://github.com/RonitShetty" target="_blank"><i class="fab fa-github"></i></a>
+                    <span class="card-tag">Data engineering</span>
+                    <a href="https://github.com/RonitShetty/Instacart-Databricks-Analytics" target="_blank" rel="noopener noreferrer" aria-label="Instacart Lakehouse on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+                <h3>Instacart Lakehouse</h3>
+                <p>Medallion pipeline over 3M+ Instacart orders on Databricks, ending in K-Means customer segments and a Power BI dashboard.</p>
+                <ul class="card-tech">
+                    <li>Databricks</li>
+                    <li>PySpark</li>
+                    <li>Power BI</li>
+                </ul>
+            </div>
+
+            <div class="small-card hidden">
+                <div class="card-header">
+                    <span class="card-tag">AI app</span>
+                    <a href="https://github.com/RonitShetty/gemini-data-analyst" target="_blank" rel="noopener noreferrer" aria-label="Gemini Data Analyst on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+                <h3>Gemini Data Analyst</h3>
+                <p>Upload a CSV or Excel file and ask questions in plain English. A LangChain agent on Gemini answers and draws Plotly charts.</p>
+                <ul class="card-tech">
+                    <li>LangChain</li>
+                    <li>Gemini</li>
+                    <li>Streamlit</li>
+                </ul>
+            </div>
+
+            <div class="small-card hidden">
+                <div class="card-header">
+                    <span class="card-tag">Data warehouse</span>
+                    <a href="https://github.com/RonitShetty/SmartTransport" target="_blank" rel="noopener noreferrer" aria-label="SmartCity Transport Warehouse on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+                <h3>SmartCity Transport Warehouse</h3>
+                <p>Snowflake data warehouse for city buses, with stored procedures, role-based access, audit logging and a Streamlit dashboard.</p>
+                <ul class="card-tech">
+                    <li>Snowflake</li>
+                    <li>SQL</li>
+                    <li>Streamlit</li>
+                </ul>
+            </div>
+
+            <div class="small-card hidden">
+                <div class="card-header">
+                    <span class="card-tag">Backend API</span>
+                    <a href="https://github.com/RonitShetty/envirotech-sensor-api" target="_blank" rel="noopener noreferrer" aria-label="EnviroTech Sensor API on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+                <h3>EnviroTech Sensor API</h3>
+                <p>REST API for factory sensor data with Pydantic validation, CRUD endpoints, status filters and factory health analytics.</p>
+                <ul class="card-tech">
+                    <li>FastAPI</li>
+                    <li>Pydantic</li>
+                    <li>Python</li>
+                </ul>
+            </div>
+
+            <div class="small-card hidden">
+                <div class="card-header">
+                    <span class="card-tag">Data engineering</span>
+                    <a href="https://github.com/RonitShetty/Databricks-Spark-Automobile" target="_blank" rel="noopener noreferrer" aria-label="Automobile Data Pipeline on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                </div>
+                <h3>Automobile Data Pipeline</h3>
+                <p>SQL-only Medallion pipeline on Databricks with Unity Catalog governance, serving a Gold layer straight to Power BI.</p>
+                <ul class="card-tech">
+                    <li>Databricks</li>
+                    <li>Unity Catalog</li>
+                    <li>SQL</li>
+                </ul>
+            </div>
+
+            <div class="small-card hidden">
+                <div class="card-header">
+                    <span class="card-tag">Cloud automation</span>
+                    <a href="https://github.com/RonitShetty" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
                 </div>
                 <h3>Automated Receipt Processor</h3>
                 <p>Serverless pipeline using AWS Lambda, Textract, and SES to extract financial data from emails automatically.</p>
@@ -265,8 +366,8 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder"></i>
-                    <a href="https://github.com/RonitShetty/Supply-Chain-Hive/blob/main/README.md" target="_blank"><i class="fab fa-github"></i></a>
+                    <span class="card-tag">Big data</span>
+                    <a href="https://github.com/RonitShetty/Supply-Chain-Hive/blob/main/README.md" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
                 </div>
                 <h3>Supply Chain Big Data</h3>
                 <p>Analyzed the DataCo dataset using Apache Hive (Hadoop) to optimize logistics and detect shipping fraud.</p>
@@ -279,22 +380,22 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder"></i>
-                    <a href="https://github.com/RonitShetty/MA_PROJ/blob/main/README.md" target="_blank"><i class="fab fa-github"></i></a>
+                    <span class="card-tag">Backend</span>
+                    <a href="https://github.com/RonitShetty/MA_PROJ/blob/main/README.md" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
                 </div>
                 <h3>Travel Microservices</h3>
                 <p>A distributed backend for travel planning. Handles User Auth, Itineraries, and Bookings via REST APIs.</p>
                 <ul class="card-tech">
-                    <li>Java</li>
                     <li>Spring Boot</li>
-                    <li>Microservices</li>
+                    <li>Docker</li>
+                    <li>Kubernetes</li>
                 </ul>
             </div>
 
              <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder"></i>
-                    <a href="https://github.com/RonitShetty" target="_blank"><i class="fab fa-github"></i></a>
+                    <span class="card-tag">Automation</span>
+                    <a href="https://github.com/RonitShetty" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
                 </div>
                 <h3>RPA Movie Classifier</h3>
                 <p>Automated bot using UiPath and AI Center to classify movie review sentiment from Excel sheets.</p>
@@ -307,34 +408,33 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder"></i>
-                    <a href="https://github.com/RonitShetty/NutriTrack/blob/main/README.md" target="_blank"><i class="fab fa-github"></i></a>
+                    <span class="card-tag">Mobile</span>
                 </div>
                 <h3>NutriTrack</h3>
-                <p>A diet recommendation mobile app. Personalizes meal plans based on user health metrics, AI scanner to determine nutritional value.</p>
+                <p>Android fitness app with Firebase sign-in, BMI tracking, food logging, step counting and AI-powered food scanning for nutritional analysis.</p>
                 <ul class="card-tech">
-                    <li>Python</li>
-                    <li>Scikit-Learn</li>
-                    <li>Streamlit</li>
+                    <li>Android</li>
+                    <li>Java</li>
+                    <li>Firebase</li>
                 </ul>
             </div>
 
         </div>
     </section>
 <section id="publications" class="container">
-        <div class="section-header">
-            <h3 class="section-title"><span>04.</span> Publications & Research</h3>
-            <div class="line"></div>
+        <div class="section-header hidden">
+            <h2 class="section-title">Research</h2>
+            <p class="section-sub">Peer-reviewed work and capstone research.</p>
         </div>
         
         <div class="pub-grid">
             <div class="pub-card">
                 <div class="pub-icon"><i class="fas fa-scroll"></i></div>
                 <div class="pub-content">
-                    <h4>PromptFence: A Semantic Guardrail for Healthcare AI</h4>
-                    <p class="pub-meta">IEEE Format • Cybersecurity & AI</p>
+                    <h4>PromptFence: A Semantic Guardrail for Healthcare AI to Defend Against Prompt Injection Attacks</h4>
+                    <p class="pub-meta">IEEE AIEI 2026 • NIT Jamshedpur • Co-author</p>
                     <p>Defending Large Language Models against prompt injection attacks using BERT-based contrastive fine-tuning.</p>
-                    <a href="#" class="pub-link">Read Paper <i class="fas fa-arrow-right"></i></a>
+                    <a href="https://doi.org/10.1109/AIEI69164.2026.11497133" target="_blank" rel="noopener noreferrer" class="pub-link">Read Paper on IEEE Xplore <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
 
@@ -344,24 +444,27 @@
                     <h4>CitizenSafe: Multimodal Crime Management Framework</h4>
                     <p class="pub-meta">Capstone Research • 2025</p>
                     <p>An integrated system fusing Spatiotemporal Prediction, Audio Analysis, and Risk Assessment for proactive policing.</p>
-                    <a href="#" class="pub-link">Read Paper <i class="fas fa-arrow-right"></i></a>
+                    <a href="https://github.com/RonitShetty/citizensafe-app/blob/main/README.md" target="_blank" rel="noopener noreferrer" class="pub-link">View Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
                 </div>
             </div>
         </div> 
     </section>
     <section id="contact" class="container center-text hidden">
-        <h3 class="section-title small-center"><span>05.</span> What's Next?</h3>
-        <h2 class="big-title">Get In Touch</h2>
+        <h2 class="big-title">Let's build something secure.</h2>
         <p>I am actively seeking opportunities in AI Engineering and Data Science. Whether you have a question about my research or just want to say hi, my inbox is open.</p>
         <br><br>
-        <a href="mailto:ronit.shetty@example.com" class="btn big-btn">Say Hello</a>
+        <div class="contact-row">
+            <a href="mailto:ronit.shetty123456789@gmail.com" class="btn big-btn">Say Hello</a>
+            <button type="button" class="copy-email" id="copy-email" data-email="ronit.shetty123456789@gmail.com"><i class="far fa-copy" aria-hidden="true"></i> <span>ronit.shetty123456789@gmail.com</span></button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
     </section>
 
     <footer>
-        <p>Designed & Built by Ronit Shetty</p>
+        <p>&copy; 2026 Ronit Shetty. Hand-built in HTML, CSS and JavaScript.</p>
         <div class="social-footer">
-            <a href="https://github.com/RonitShetty" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/ronit-shetty" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/RonitShetty" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/ronit-shetty" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
         </div>
         <p class="game-trigger" onclick="openGame()">[ Initiate Neural Snake Protocol ]</p>
     </footer>
@@ -369,10 +472,10 @@
     <div id="gameModal" class="modal">
         <div class="modal-content">
             <span class="close-game" onclick="closeGame()">&times;</span>
-            <h2 style="color:white; font-family: 'Fira Code'">Neural Snake</h2>
+            <h2 class="game-title">Neural Snake</h2>
             <div class="score-board">Score: <span id="score">0</span></div>
             <canvas id="gameCanvas" width="300" height="300"></canvas>
-            <p style="color: #8892b0; font-size: 12px;">Use Arrow Keys to Collect Data</p>
+            <p class="game-msg" id="game-msg" role="status" aria-live="polite">Use the arrow keys to collect data.</p>
             <button class="btn" onclick="startGame()">Start Simulation</button>
         </div>
     </div>
