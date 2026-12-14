@@ -4,14 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ronit Shetty | AI Engineer</title>
+    <meta name="description" content="Ronit Shetty, AI engineer building secure LLM systems, data pipelines and full-stack apps.">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="preloader">
     <div class="loader-content">
-        <div class="loader-text">INITIALIZING SYSTEM...</div>
+        <div class="boot-log" aria-hidden="true">
+            <p><span class="ok">[ ok ]</span> loading models</p>
+            <p><span class="ok">[ ok ]</span> mounting guardrails</p>
+            <p><span class="ok">[ ok ]</span> starting ronit.shetty</p>
+        </div>
         <div class="loader-bar"><div class="bar-fill"></div></div>
     </div>
 </div>
@@ -19,7 +24,7 @@
     <canvas id="canvas1"></canvas>
 
     <nav>
-        <div class="logo">R<span class="accent">S</span></div>
+        <a href="#top" class="logo" aria-label="Ronit Shetty, back to top">ronit<span class="accent">.</span>shetty<span class="cursor" aria-hidden="true">_</span></a>
         <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
             <span class="nav-toggle-bar" aria-hidden="true"></span>
             <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -35,23 +40,25 @@
         </ul>
     </nav>
 
-    <header class="hero">
+    <header class="hero" id="top">
         <div class="hero-container">
             <div class="hero-text hidden">
-                <h4 class="mono-text">Hello, I am</h4>
+                <p class="status-chip"><span class="pulse" aria-hidden="true"></span>Open to AI engineering roles</p>
                 <h1 class="glitch-effect">Ronit Shetty.</h1>
                 <h2 class="typewriter">Engineering <span class="txt-type" data-wait="2500" data-words='["Intelligence.", "Secure AI.", "Big Data Systems.", "Future Tech."]'></span></h2>
                 <p>I am an AI Engineer and Full-Stack Developer bridging the gap between complex data and actionable intelligence. I specialize in building secure LLMs, reinforcement learning models, and scalable microservices.</p>
                 <div class="hero-btns">
                     <a href="#projects" class="btn">View My Work</a>
-                    <a href="https://www.linkedin.com/in/ronit-shetty" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://github.com/RonitShetty" target="_blank" rel="noopener noreferrer" class="social-link"><i class="fab fa-github"></i></a>
+                    <a href="https://www.linkedin.com/in/ronit-shetty" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="https://github.com/RonitShetty" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div class="hero-img hidden">
                 <div class="img-wrapper">
                     <img src="profile.jpg" alt="Ronit Shetty">
-                    <div class="img-border"></div>
+                    <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+                    <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+                    <span class="scanline" aria-hidden="true"></span>
                 </div>
             </div>
         </div>
@@ -82,9 +89,9 @@
     </div>
     <br><br>
     <section id="about" class="container hidden">
-        <div class="section-header">
-            <h3 class="section-title"><span>01.</span> About & Timeline</h3>
-            <div class="line"></div>
+        <div class="section-header hidden">
+            <h2 class="section-title">About</h2>
+            <p class="section-sub">From simple scripts to secure AI systems.</p>
         </div>
         <div class="about-content">
             <div class="about-text">
@@ -155,9 +162,9 @@
     </section>
 
     <section id="skills" class="container hidden">
-        <div class="section-header">
-            <h3 class="section-title"><span>02.</span> Technical Arsenal</h3>
-            <div class="line"></div>
+        <div class="section-header hidden">
+            <h2 class="section-title">Skills</h2>
+            <p class="section-sub">The stack I build and ship with.</p>
         </div>
         <div class="skills-grid">
             <div class="skill-category">
@@ -206,9 +213,9 @@
     </section>
 
     <section id="projects" class="container">
-        <div class="section-header">
-            <h3 class="section-title hidden"><span>03.</span>Showcased Projects</h3>
-            <div class="line"></div>
+        <div class="section-header hidden">
+            <h2 class="section-title">Work</h2>
+            <p class="section-sub">Research, platforms and pipelines.</p>
         </div>
 
         <div class="project-card featured hidden">
@@ -270,12 +277,12 @@
             </div>
         </div>
 
-        <h4 class="center-header hidden">Other Noteworthy Projects</h4>
+        <h3 class="center-header hidden">More builds</h3>
         <div class="other-projects-grid">
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <span class="card-tag">Data engineering</span>
                     <a href="https://github.com/RonitShetty/Instacart-Databricks-Analytics" target="_blank" rel="noopener noreferrer" aria-label="Instacart Lakehouse on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
                 </div>
                 <h3>Instacart Lakehouse</h3>
@@ -289,7 +296,7 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <span class="card-tag">AI app</span>
                     <a href="https://github.com/RonitShetty/gemini-data-analyst" target="_blank" rel="noopener noreferrer" aria-label="Gemini Data Analyst on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
                 </div>
                 <h3>Gemini Data Analyst</h3>
@@ -303,7 +310,7 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <span class="card-tag">Data warehouse</span>
                     <a href="https://github.com/RonitShetty/SmartTransport" target="_blank" rel="noopener noreferrer" aria-label="SmartCity Transport Warehouse on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
                 </div>
                 <h3>SmartCity Transport Warehouse</h3>
@@ -317,7 +324,7 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <span class="card-tag">Backend API</span>
                     <a href="https://github.com/RonitShetty/envirotech-sensor-api" target="_blank" rel="noopener noreferrer" aria-label="EnviroTech Sensor API on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
                 </div>
                 <h3>EnviroTech Sensor API</h3>
@@ -331,7 +338,7 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <span class="card-tag">Data engineering</span>
                     <a href="https://github.com/RonitShetty/Databricks-Spark-Automobile" target="_blank" rel="noopener noreferrer" aria-label="Automobile Data Pipeline on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
                 </div>
                 <h3>Automobile Data Pipeline</h3>
@@ -345,7 +352,7 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder"></i>
+                    <span class="card-tag">Cloud automation</span>
                     <a href="https://github.com/RonitShetty" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
                 </div>
                 <h3>Automated Receipt Processor</h3>
@@ -359,7 +366,7 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder"></i>
+                    <span class="card-tag">Big data</span>
                     <a href="https://github.com/RonitShetty/Supply-Chain-Hive/blob/main/README.md" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
                 </div>
                 <h3>Supply Chain Big Data</h3>
@@ -373,7 +380,7 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder"></i>
+                    <span class="card-tag">Backend</span>
                     <a href="https://github.com/RonitShetty/MA_PROJ/blob/main/README.md" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
                 </div>
                 <h3>Travel Microservices</h3>
@@ -387,7 +394,7 @@
 
              <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder"></i>
+                    <span class="card-tag">Automation</span>
                     <a href="https://github.com/RonitShetty" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
                 </div>
                 <h3>RPA Movie Classifier</h3>
@@ -401,7 +408,7 @@
 
             <div class="small-card hidden">
                 <div class="card-header">
-                    <i class="far fa-folder" aria-hidden="true"></i>
+                    <span class="card-tag">Mobile</span>
                 </div>
                 <h3>NutriTrack</h3>
                 <p>Android fitness app with Firebase sign-in, BMI tracking, food logging, step counting and AI-powered food scanning for nutritional analysis.</p>
@@ -415,9 +422,9 @@
         </div>
     </section>
 <section id="publications" class="container">
-        <div class="section-header">
-            <h3 class="section-title"><span>04.</span> Publications & Research</h3>
-            <div class="line"></div>
+        <div class="section-header hidden">
+            <h2 class="section-title">Research</h2>
+            <p class="section-sub">Peer-reviewed work and capstone research.</p>
         </div>
         
         <div class="pub-grid">
@@ -443,15 +450,18 @@
         </div> 
     </section>
     <section id="contact" class="container center-text hidden">
-        <h3 class="section-title small-center"><span>05.</span> What's Next?</h3>
-        <h2 class="big-title">Get In Touch</h2>
+        <h2 class="big-title">Let's build something secure.</h2>
         <p>I am actively seeking opportunities in AI Engineering and Data Science. Whether you have a question about my research or just want to say hi, my inbox is open.</p>
         <br><br>
-        <a href="mailto:ronit.shetty123456789@gmail.com" class="btn big-btn">Say Hello</a>
+        <div class="contact-row">
+            <a href="mailto:ronit.shetty123456789@gmail.com" class="btn big-btn">Say Hello</a>
+            <button type="button" class="copy-email" id="copy-email" data-email="ronit.shetty123456789@gmail.com"><i class="far fa-copy" aria-hidden="true"></i> <span>ronit.shetty123456789@gmail.com</span></button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
     </section>
 
     <footer>
-        <p>Designed & Built by Ronit Shetty</p>
+        <p>&copy; 2026 Ronit Shetty. Hand-built in HTML, CSS and JavaScript.</p>
         <div class="social-footer">
             <a href="https://github.com/RonitShetty" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
             <a href="https://www.linkedin.com/in/ronit-shetty" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
@@ -462,10 +472,10 @@
     <div id="gameModal" class="modal">
         <div class="modal-content">
             <span class="close-game" onclick="closeGame()">&times;</span>
-            <h2 style="color:white; font-family: 'Fira Code'">Neural Snake</h2>
+            <h2 class="game-title">Neural Snake</h2>
             <div class="score-board">Score: <span id="score">0</span></div>
             <canvas id="gameCanvas" width="300" height="300"></canvas>
-            <p style="color: #8892b0; font-size: 12px;">Use Arrow Keys to Collect Data</p>
+            <p class="game-msg" id="game-msg" role="status" aria-live="polite">Use the arrow keys to collect data.</p>
             <button class="btn" onclick="startGame()">Start Simulation</button>
         </div>
     </div>

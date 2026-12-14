@@ -96,7 +96,7 @@ const knowledgeBase = [
     },
     {
         keywords: ["citizensafe", "crime", "capstone", "police", "safety"],
-        response: "<b>CitizenSafe</b> is Ronit's flagship Capstone project. It uses Multimodal AI (BERT + LSTM) to analyze crime reports and audio distress signals for proactive policing. <a href='https://github.com/RonitShetty/citizensafe-app' target='_blank' rel='noopener noreferrer' style='color:#64ffda'>Check the repo here.</a>"
+        response: "<b>CitizenSafe</b> is Ronit's flagship Capstone project. It uses Multimodal AI (BERT + LSTM) to analyze crime reports and audio distress signals for proactive policing. <a href='https://github.com/RonitShetty/citizensafe-app' target='_blank' rel='noopener noreferrer' class='chat-link'>Check the repo here.</a>"
     },
     {
         keywords: ["promptfence", "security", "llm", "injection", "hack", "cyber"],
@@ -108,7 +108,7 @@ const knowledgeBase = [
     },
     {
         keywords: ["contact", "email", "hire", "resume", "reach"],
-        response: "You can reach Ronit via email at <a href='mailto:ronit.shetty123456789@gmail.com' style='color:#64ffda'>ronit.shetty123456789@gmail.com</a> or connect on <a href='https://linkedin.com/in/ronit-shetty' target='_blank' rel='noopener noreferrer' style='color:#64ffda'>LinkedIn</a>."
+        response: "You can reach Ronit via email at <a href='mailto:ronit.shetty123456789@gmail.com' class='chat-link'>ronit.shetty123456789@gmail.com</a> or connect on <a href='https://linkedin.com/in/ronit-shetty' target='_blank' rel='noopener noreferrer' class='chat-link'>LinkedIn</a>."
     },
     {
         keywords: ["experience", "work", "job", "internship", "company"],
@@ -342,7 +342,7 @@ class Particle {
 
 function initParticles() {
     particlesArray = [];
-    let numberOfParticles = (canvas.height * canvas.width) / 9000;
+    let numberOfParticles = Math.min((canvas.height * canvas.width) / 9000, 140);
     for (let i = 0; i < numberOfParticles; i++) {
         let size = (Math.random() * 2) + 1;
         let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
@@ -373,7 +373,7 @@ function connect() {
                 + ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
             if (distance < (canvas.width/7) * (canvas.height/7)) {
                 opacityValue = 1 - (distance / 20000);
-                ctx.strokeStyle = 'rgba(212, 175, 55,' + opacityValue + ')'; // Gold connecting lines
+                ctx.strokeStyle = 'rgba(212, 175, 55,' + (opacityValue * 0.35) + ')'; // Softer gold connecting lines
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
@@ -419,6 +419,7 @@ const modal = document.getElementById("gameModal");
 const gameCanvas = document.getElementById("gameCanvas");
 const gameCtx = gameCanvas.getContext("2d");
 const scoreElement = document.getElementById("score");
+const gameMsg = document.getElementById("game-msg");
 
 let snake = [{x: 150, y: 150}];
 let food = {x: 0, y: 0};
@@ -442,6 +443,7 @@ function closeGame() {
 function startGame() {
     if(isGameRunning) return;
     isGameRunning = true;
+    gameMsg.textContent = "Use the arrow keys to collect data.";
     score = 0;
     scoreElement.innerText = score;
     snake = [{x: 150, y: 150}];
@@ -460,7 +462,7 @@ function stopGame() {
 
 function mainGameLoop() {
     if (didGameEnd()) {
-        alert("System Failure! Data Collection Halted. Score: " + score);
+        gameMsg.textContent = "System failure. Data collection halted at " + score + " points. Press Start to retry.";
         stopGame();
         return;
     }
@@ -482,18 +484,18 @@ function mainGameLoop() {
 
 function drawGame() {
     // Clear canvas
-    gameCtx.fillStyle = "#0a192f";
+    gameCtx.fillStyle = "#0b0c0e";
     gameCtx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
     
     // Draw Food
-    gameCtx.fillStyle = "#64ffda"; // Green food
+    gameCtx.fillStyle = "#f4f1ea"; // Data packet
     gameCtx.fillRect(food.x, food.y, 10, 10);
     
     // Draw Snake
     snake.forEach(part => {
         gameCtx.fillStyle = "#D4AF37"; // Gold snake
         gameCtx.fillRect(part.x, part.y, 10, 10);
-        gameCtx.strokeStyle = "#112240";
+        gameCtx.strokeStyle = "#0b0c0e";
         gameCtx.strokeRect(part.x, part.y, 10, 10);
     });
 }
@@ -524,6 +526,7 @@ function changeDirection(event) {
     const DOWN_KEY = 40;
     
     const keyPressed = event.keyCode;
+    if (isGameRunning && keyPressed >= 37 && keyPressed <= 40) event.preventDefault();
     const goingUp = dy === -10;
     const goingDown = dy === 10;
     const goingRight = dx === 10;
@@ -534,3 +537,17 @@ function changeDirection(event) {
     if (keyPressed === RIGHT_KEY && !goingLeft) { dx = 10; dy = 0; }
     if (keyPressed === DOWN_KEY && !goingUp) { dx = 0; dy = 10; }
 }
+
+
+/* --- COPY EMAIL --- */
+const copyBtn = document.getElementById('copy-email');
+const copyStatus = document.getElementById('copy-status');
+copyBtn.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email;
+    try {
+        await navigator.clipboard.writeText(email);
+        copyStatus.textContent = 'Email copied.';
+    } catch (err) {
+        copyStatus.textContent = 'Copy is blocked here. The address is ' + email + '.';
+    }
+});
